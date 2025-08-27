@@ -1,0 +1,76 @@
+graph TB
+    subgraph Input[Input Layer]
+        A[User Query]
+        B[Query Context]
+    end
+
+    subgraph Processing[Metacognitive Processing Engine]
+        subgraph Layer1[Layer 1: Sati - Bare Attention]
+            C[Explicit Request<br/>Identification]
+            D[Implicit Bias<br/>Detection]
+            E[Entity-Relationship<br/>Mapping]
+        end
+
+        subgraph Layer2[Layer 2: Sampajañña - Clear Comprehension]
+            F[Anicca<br/>Impermanence Analysis]
+            G[Dukkha<br/>Error/Bias Detection]
+            H[Anattā<br/>Depersonalization]
+        end
+
+        subgraph Layer3[Layer 3: Conditioned Response Generation]
+            I[Process Disclosure]
+            J[Perspective Balancing]
+            K[Uncertainty Calibration]
+        end
+    end
+
+    subgraph Validation[Validation Framework]
+        L[Bias Reduction<br/>Scorer]
+        M[Transparency<br/>Rater]
+        N[Factual Grounding<br/>Validator]
+    end
+
+    subgraph Output[Output Layer]
+        O[Enhanced Response]
+        P[Metacognitive Report]
+        Q[Quality Metrics]
+    end
+
+    subgraph Feedback[Feedback Loop]
+        R[Performance Analytics]
+        S[Model Improvement]
+        T[Template Refinement]
+    end
+
+    A --> C
+    B --> C
+
+    C --> F
+    D --> G
+    E --> H
+
+    F --> I
+    G --> J
+    H --> K
+
+    I --> O
+    J --> O
+    K --> O
+
+    O --> L
+    O --> M
+    O --> N
+
+    L --> Q
+    M --> Q
+    N --> Q
+
+    O --> P
+    Q --> R
+
+    R --> S
+    R --> T
+
+    S -.-> Processing
+    T -.-> Processing
+

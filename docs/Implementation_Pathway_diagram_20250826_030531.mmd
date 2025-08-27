@@ -1,0 +1,35 @@
+graph TD
+    A[Start: Standard AI System] --> B[Phase 1: Prompt-Based Prototyping]
+
+    B --> B1[Design Metacognitive<br/>Prompt Templates]
+    B1 --> B2[Test with Diverse<br/>Query Types]
+    B2 --> B3[Collect Response<br/>Quality Data]
+    B3 --> B4[Iterate Template<br/>Refinements]
+
+    B4 --> C[Phase 2: Validation & Assessment]
+    C --> C1[Bias Reduction<br/>Measurement]
+    C --> C2[Transparency<br/>Rating]
+    C --> C3[Factual Grounding<br/>Validation]
+
+    C1 --> D{Performance<br/>Threshold<br/>Met?}
+    C2 --> D
+    C3 --> D
+
+    D -->|No| B4
+    D -->|Yes| E[Phase 3: Data Collection for Fine-Tuning]
+
+    E --> E1[Collect High-Quality<br/>Prompt-Response Pairs]
+    E1 --> E2[Expert Quality<br/>Annotation]
+    E2 --> E3[Create Training<br/>Dataset]
+
+    E3 --> F[Phase 4: Architecture Integration]
+    F --> F1[Design Metacognitive<br/>Processing Head]
+    F1 --> F2[Integrate with<br/>Base Model]
+    F2 --> F3[Fine-Tune Combined<br/>Architecture]
+
+    F3 --> G[Phase 5: Deployment & Monitoring]
+    G --> G1[Deploy Enhanced<br/>System]
+    G1 --> G2[Continuous Performance<br/>Monitoring]
+    G2 --> G3[Iterative<br/>Improvements]
+
+    G3 --> H[Production System:<br/>Functional Metacognitive Enhancement]

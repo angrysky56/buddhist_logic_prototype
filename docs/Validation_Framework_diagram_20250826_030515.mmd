@@ -1,0 +1,33 @@
+flowchart TD
+    A[AI System Response] --> B[Validation Framework]
+
+    B --> C[Bias Reduction Scorer]
+    B --> D[Transparency Rater]
+    B --> E[Factual Grounding Validator]
+
+    C --> C1[Query Bias Level<br/>Detection]
+    C --> C2[Response Bias<br/>Amplification Analysis]
+    C --> C3[Baseline Comparison<br/>& Reduction Score]
+
+    D --> D1[Process Disclosure<br/>Assessment]
+    D --> D2[Assumption<br/>Acknowledgment Check]
+    D --> D3[Uncertainty<br/>Communication Rating]
+    D --> D4[Perspective<br/>Inclusion Evaluation]
+
+    E --> E1[Factual Claims<br/>Identification]
+    E --> E2[Source Attribution<br/>Verification]
+    E --> E3[Confidence Calibration<br/>Assessment]
+    E --> E4[Hallucination Risk<br/>Detection]
+
+    C3 --> F[Validation Orchestrator]
+    D4 --> F
+    E4 --> F
+
+    F --> G[Comprehensive<br/>Assessment Report]
+    F --> H[Quality Score<br/>& Recommendations]
+    F --> I[System Improvement<br/>Feedback]
+
+
+
+
+

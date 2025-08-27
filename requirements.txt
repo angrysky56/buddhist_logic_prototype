@@ -1,0 +1,24 @@
+# Core dependencies for Buddhist Logic + Contemplative Ignorance Mapping
+
+# Scientific computing
+numpy>=1.21.0
+torch>=1.12.0
+
+# Graph analysis for knowledge mapping  
+networkx>=2.8.0
+
+# Optional: Enhanced numerical computing
+scipy>=1.7.0
+
+# Optional: Visualization (for knowledge graphs)
+matplotlib>=3.5.0
+
+# Optional: Advanced machine learning
+scikit-learn>=1.0.0
+
+# Development dependencies
+pytest>=6.0.0
+pytest-cov>=2.12.0
+
+# Documentation
+sphinx>=4.0.0
