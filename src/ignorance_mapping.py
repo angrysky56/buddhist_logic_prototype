@@ -82,7 +82,13 @@ class VoidDetector:
             "of course", "naturally", "without question"
         ]
 
-        query_text = query_analysis.explicit_request.lower()
+        if isinstance(query_analysis, str):
+            query_text = query_analysis.lower()
+        elif hasattr(query_analysis, 'explicit_request'):
+            query_text = query_analysis.explicit_request.lower()
+        else:
+            raise ValueError("query_analysis must be a string or have an 'explicit_request' attribute")
+
         for indicator in assumption_indicators:
             if indicator in query_text:
                 void = KnowledgeVoid(
@@ -104,7 +110,12 @@ class VoidDetector:
     def detect_causal_voids(self, query_analysis) -> List[KnowledgeVoid]:
         """Detect missing causal links in reasoning"""
         voids = []
-        query_text = query_analysis.explicit_request.lower()
+        if isinstance(query_analysis, str):
+            query_text = query_analysis.lower()
+        elif hasattr(query_analysis, 'explicit_request'):
+            query_text = query_analysis.explicit_request.lower()
+        else:
+            raise ValueError("query_analysis must be a string or have an 'explicit_request' attribute")
 
         # Look for causal claims without adequate support
         causal_indicators = ["because", "therefore", "so", "thus", "leads to"]
@@ -135,7 +146,12 @@ class VoidDetector:
     def detect_temporal_voids(self, query_analysis) -> List[KnowledgeVoid]:
         """Detect knowledge that may be temporally limited"""
         voids = []
-        query_text = query_analysis.explicit_request.lower()
+        if isinstance(query_analysis, str):
+            query_text = query_analysis.lower()
+        elif hasattr(query_analysis, 'explicit_request'):
+            query_text = query_analysis.explicit_request.lower()
+        else:
+            raise ValueError("query_analysis must be a string or have an 'explicit_request' attribute")
 
         temporal_indicators = ["recent", "current", "latest", "now", "today", "modern"]
         temporal_count = sum(1 for indicator in temporal_indicators if indicator in query_text)
@@ -163,7 +179,12 @@ class VoidDetector:
 
         # Look for universalizing language that might indicate missing perspectives
         universal_indicators = ["everyone", "all", "people", "humans", "always", "never"]
-        query_text = query_analysis.explicit_request.lower()
+        if isinstance(query_analysis, str):
+            query_text = query_analysis.lower()
+        elif hasattr(query_analysis, 'explicit_request'):
+            query_text = query_analysis.explicit_request.lower()
+        else:
+            raise ValueError("query_analysis must be a string or have an 'explicit_request' attribute")
 
         universal_count = sum(1 for indicator in universal_indicators if indicator in query_text)
 
@@ -195,9 +216,14 @@ class PersonalKnowledgeGraphBuilder:
         self.nx_graph = nx.DiGraph()  # NetworkX graph for topological analysis
 
     def extract_concepts(self, query_analysis) -> Set[str]:
-        """Extract key concepts from query"""
-        # Simple extraction - would use NER in production
-        words = query_analysis.explicit_request.lower().split()
+        """Extract key concepts from query. Accepts either a string or an object with explicit_request."""
+        if isinstance(query_analysis, str):
+            query_text = query_analysis
+        elif hasattr(query_analysis, 'explicit_request'):
+            query_text = query_analysis.explicit_request
+        else:
+            raise ValueError("query_analysis must be a string or have an 'explicit_request' attribute")
+        words = query_text.lower().split()
         concepts = {word for word in words if len(word) > 3 and word.isalpha()}
         return concepts
 
@@ -221,7 +247,12 @@ class PersonalKnowledgeGraphBuilder:
                 self.nx_graph.add_edge(concept1, concept2)
 
         # Update beliefs based on confidence
-        confidence = metacognitive_analysis.source_attribution_quality
+        if isinstance(metacognitive_analysis, dict):
+            confidence = metacognitive_analysis.get('source_attribution_quality', 0.5)
+        elif hasattr(metacognitive_analysis, 'source_attribution_quality'):
+            confidence = metacognitive_analysis.source_attribution_quality
+        else:
+            confidence = 0.5  # Default if not found
         for concept in new_concepts:
             self.graph.beliefs[concept] = confidence
 

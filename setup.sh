@@ -7,11 +7,12 @@ echo "🧠🕳️  Setting up Buddhist Logic + Contemplative Ignorance Mapping"
 echo "================================================================="
 
 # Check Python version
-python_version=$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
-echo "✓ Python version: $python_version"
+python_major=$(python3 -c 'import sys; print(sys.version_info.major)')
+python_minor=$(python3 -c 'import sys; print(sys.version_info.minor)')
+echo "✓ Python version: $python_major.$python_minor"
 
-if [[ "$python_version" < "3.9" ]]; then
-    echo "❌ Python 3.9+ required. Current version: $python_version"
+if [ "$python_major" -lt 3 ] || { [ "$python_major" -eq 3 ] && [ "$python_minor" -lt 9 ]; }; then
+    echo "❌ Python 3.9+ required. Current version: $python_major.$python_minor"
     exit 1
 fi
 
@@ -64,7 +65,7 @@ echo ""
 echo "1. Run the minimal demo (no heavy dependencies):"
 echo "   python3 simple_demo.py"
 echo ""
-echo "2. Run the full Buddhist Logic Engine:" 
+echo "2. Run the full Buddhist Logic Engine:"
 echo "   python3 src/core.py"
 echo ""
 echo "3. Try the complete integration demo:"
